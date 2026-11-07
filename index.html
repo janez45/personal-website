@@ -1,13 +1,252 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal website of Your Name: about, experience, projects, and contact." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="nav__logo" href="#top">Your Name</a>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="hero__eyebrow">👋 Hello World, I'm</p>
+        <h1 class="hero__title">Jane Zeng</h1>
+        <!-- TODO: Change this theme and have it animate -->
+        <h2 class="hero__title">Software Engineer / Dreamer / Master of my passions</h1>
+        <p class="hero__subtitle">
+          Software Engineering student at the University of Waterloo. Specializes in databases engineering, performance infrastructure, and algorithm design.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects">See my work</a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section--alt" id="about">
+      <div class="container about reveal">
+        <div class="about__photo">
+          <img src="images/janezeng.png" alt="Jane Zeng, in the flesh" />
+        </div>
+        <div class="about__text">
+          <header class="section__header">
+            <span class="section__label">About</span>
+            <h2 class="section__title">A little about me</h2>
+          </header>
+          <p>
+            Hello! My name is Jane Zeng, I'm a Software Engineering Student at the University of Waterloo, graduating in 2028.
+          </p>
+          <p>
+            I'm interested in database systems, storage engines, and performance infrastructure. I enjoy understanding how systems work under the hood and building things that make them better.
+             I'm also joining Yugabyte in Winter 2027 as a CoreDB Software Engineer Intern!
+          </p>
+          <p>
+            In my spare time, I'm building a custom DBMS and enjoy competitive programming. If I'm not coding, you can often find me exploring the outdoors. I absolutely love travelling and photography 
+            (check out my gallery HERE), and my other hobbies include piano, skiing, and hiking.
+          </p>
+          <!-- TODO: These should be my social media contacts + resume -->
+          <ul class="skills" aria-label="Skills">
+            <li class="tag">JavaScript</li>
+            <li class="tag">TypeScript</li>
+            <li class="tag">React</li>
+            <li class="tag">Node.js</li>
+            <li class="tag">Python</li>
+            <li class="tag">SQL</li>
+            <li class="tag">UI Design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container reveal">
+        <header class="section__header">
+          <span class="section__label">Experience</span>
+          <h2 class="section__title">Where I've worked</h2>
+          <p>
+            Wide range of software engineering experience, from machine learning engineering in Learning-To-Rank search models 
+            to backend infrastructure, formal verification, and product development.
+         </p>
+        </header>
+        <ol class="timeline">
+          <li class="timeline__item">
+            <p class="timeline__meta">January 2027 - April 2027</p>
+            <h3 class="timeline__role">Software Engineer Intern</h3>
+            <p class="timeline__company">Yugabyte</p>
+            <ul class="timeline__points">
+              <li>Incoming winter 2027! Joining the core database team.</li>
+            </ul>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">May 2026 - July 2026</p>
+            <h3 class="timeline__role">Software Engineer Intern</h3>
+            <p class="timeline__company">Aven Financial</p>
+            <ul class="timeline__points">
+              <li>Led a project that did something meaningful, with a measurable result.</li>
+              <li>Built and maintained a key system or feature used by many people.</li>
+              <li>Mentored teammates and improved how the team works.</li>
+            </ul>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">September 2025 - December 2025</p>
+            <h3 class="timeline__role">Developer Intern - Billing and Payments</h3>
+            <p class="timeline__company">1Password</p>
+            <ul class="timeline__points">
+              <li>Shipped features across the stack for a product used by customers.</li>
+              <li>Improved performance or reliability by a specific amount.</li>
+            </ul>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">May 2025 - August 2025</p>
+            <h3 class="timeline__role">Formal Verification Research Assistant</h3>
+            <p class="timeline__company">University of Waterloo</p>
+            <ul class="timeline__points">
+              <li>Started here and learned the fundamentals of building production software.</li>
+            </ul>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">May 2025 - August 2025</p>
+            <h3 class="timeline__role">Formal Verification Research Assistant</h3>
+            <p class="timeline__company">University of Waterloo</p>
+            <ul class="timeline__points">
+              <li>Started here and learned the fundamentals of building production software.</li>
+            </ul>
+          </li>
+          <li class="timeline__item">
+            <p class="timeline__meta">May 2024 - August 2024, January 2025 - April 2025</p>
+            <h3 class="timeline__role">Software Engineer Intern</h3>
+            <p class="timeline__company">Scotiabank</p>
+            <ul class="timeline__points">
+              <li>Started here and learned the fundamentals of building production software.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section section--alt" id="projects">
+      <div class="container reveal">
+        <header class="section__header">
+          <span class="section__label">Projects</span>
+          <h2 class="section__title">Things I've built</h2>
+        </header>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-card__image"><img src="images/b_plus_tree.png" alt="A B+ Tree, something EnajDB operates under the hood" /></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">EnajDB</h3>
+              <p class="project-card__desc">
+                [Ongoing] A custom-language relational database engine with disk-persisting pages and B+ tree indexing.
+              </p>
+              <ul class="project-card__tags">
+                <li class="tag">C++20</li>
+                <li class="tag">CMake</li>
+                <li class="tag">GoogleTest</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#">Source →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-card__image"><img src="images/terminal.png" alt="Citadel Terminal Gameplay" /></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Correlation-One Citadel Summer Terminal Algorithm</h3>
+              <p class="project-card__desc">
+                A competitive tower-defense algorithm using combinatorics and summation techniques, achieving a <strong>73%</strong> win rate
+              </p>
+              <ul class="project-card__tags">
+                <li class="tag">Python</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#">Source →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-card__image"><img src="images/linguini.png" alt="Linguini login page" /></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Linguini</h3>
+              <p class="project-card__desc">
+                 A multiuser daily word game with category-based gameplay as part of a 4-person team.
+                 Recursive SQL queries power the category membership API.
+              </p>
+              <ul class="project-card__tags">
+                <li class="tag">TypeScript</li>
+                <li class="tag">PostgreSQL</li>
+                <li class="tag">TRPC</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="#">Source →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container contact reveal">
+        <header class="section__header">
+          <span class="section__label">Contact</span>
+          <h2 class="section__title">Let's talk</h2>
+        </header>
+        <p class="contact__text">
+          I'm open to new opportunities, collaborations, or just a friendly chat.
+          The best way to reach me is by email.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:you@example.com">you@example.com</a>
+          <a class="btn btn--ghost" href="#">Download résumé</a>
+        </div>
+        <ul class="socials">
+          <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer">Blog</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Your Name. Made with care.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
 </html>
+

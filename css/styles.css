@@ -619,7 +619,7 @@ p {
 }
 
 .projects > .project-card {
-  flex: 0 0 clamp(260px, 80%, 340px);
+  flex: 0 0 clamp(260px, 80%, 320px);
   scroll-snap-align: start;
 }
 

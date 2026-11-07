@@ -14,6 +14,12 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Loading screen: spins JANE once, then fades out -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__grid">
+      <span>J</span><span>A</span><span>N</span><span>E</span>
+    </div>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -44,10 +50,12 @@
           Hello World,<br />
           I'm <em class="hero__name">Jane Zeng</em>.
         </h1>
-        <!-- TODO: Change this theme and have it animate -->
+                <!-- Typing effect: edit the phrases in data-words, separated by | -->
         <p class="hero__tagline">
-          Software Engineer / Dreamer / Master of my passions / Forever Curious<span class="hero__sparkle" aria-hidden="true">✦</span>
+          <span class="visually-hidden">Software Engineer, Dreamer, Forever Curious</span>
+          <span class="hero__typed" aria-hidden="true" data-words="Software Engineer|Dreamer|Forever Curious|Master of my passions">Software Engineer</span><span class="hero__cursor" aria-hidden="true"></span><span class="hero__sparkle" aria-hidden="true">✦</span>
         </p>
+
         <span class="hero__rule" aria-hidden="true"></span>
         <p class="hero__subtitle">
           Software Engineering student at the University of Waterloo. Interested in databases engineering, performance infrastructure, and algorithm design.

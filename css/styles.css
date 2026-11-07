@@ -269,6 +269,34 @@ p {
   margin-left: 0.35em;
 }
 
+.hero__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--hero-accent);
+  animation: hero-blink 1s steps(1) infinite;
+}
+
+@keyframes hero-blink {
+  50% { opacity: 0; }
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
 .hero__rule {
   display: block;
   width: 44px;
@@ -779,3 +807,78 @@ p {
   scroll-snap-align: start;
 }
 
+/* ---------- Loading screen ---------- */
+
+/*
+  The 2x2 grid turns a quarter turn at a time (JA/NE -> NJ/EA -> EN/AJ -> AE/JN -> JA/NE)
+  while each letter turns the opposite way, so the letters stay upright.
+  Total time: 2.0s of spinning, then a 0.4s fade.
+*/
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  animation: loader-out 0.4s ease 2s forwards;
+}
+
+.loader__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1.2em);
+  grid-auto-rows: 1.2em;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+  animation: loader-spin 2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.loader__grid span {
+  display: grid;
+  place-items: center;
+  animation: loader-spin-back 2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* A and N in the accent color */
+.loader__grid span:nth-child(2),
+.loader__grid span:nth-child(3) {
+  color: var(--color-accent);
+}
+
+@keyframes loader-spin {
+  0%, 8%    { transform: rotate(0deg); }
+  20%, 28%  { transform: rotate(90deg); }
+  40%, 48%  { transform: rotate(180deg); }
+  60%, 68%  { transform: rotate(270deg); }
+  80%, 100% { transform: rotate(360deg); }
+}
+
+@keyframes loader-spin-back {
+  0%, 8%    { transform: rotate(0deg); }
+  20%, 28%  { transform: rotate(-90deg); }
+  40%, 48%  { transform: rotate(-180deg); }
+  60%, 68%  { transform: rotate(-270deg); }
+  80%, 100% { transform: rotate(-360deg); }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__grid,
+  .loader__grid span {
+    animation: none;
+  }
+
+  .loader {
+    animation-delay: 0.6s;
+  }
+}

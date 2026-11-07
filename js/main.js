@@ -84,5 +84,45 @@ document.querySelectorAll(".carousel").forEach((carousel) => {
   update();
 });
 
+// Hero tagline: types and backspaces through the phrases in data-words
+const typed = document.querySelector(".hero__typed");
+if (typed) {
+  const words = typed.dataset.words.split("|");
+  const TYPE_MS = 70; // delay per typed letter
+  const DELETE_MS = 40; // delay per deleted letter
+  const HOLD_MS = 3000; // how long a full phrase stays on screen
+  const PAUSE_MS = 400; // pause on empty before typing the next phrase
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    typed.textContent = words.join(" / ");
+  } else {
+    let w = 0;
+    let i = words[0].length;
+    let deleting = true;
+
+    const tick = () => {
+      if (deleting) {
+        i--;
+        typed.textContent = words[w].slice(0, i);
+        if (i === 0) {
+          deleting = false;
+          w = (w + 1) % words.length;
+          return setTimeout(tick, PAUSE_MS);
+        }
+        return setTimeout(tick, DELETE_MS);
+      }
+      i++;
+      typed.textContent = words[w].slice(0, i);
+      if (i === words[w].length) {
+        deleting = true;
+        return setTimeout(tick, HOLD_MS);
+      }
+      setTimeout(tick, TYPE_MS);
+    };
+
+    setTimeout(tick, HOLD_MS + 2400);
+  }
+}
+
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();

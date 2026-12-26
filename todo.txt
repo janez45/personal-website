@@ -1,9 +1,3 @@
-- better theme
-- Shift around some tags (see todos)
-- Other sections:
-    - blog
-    - photography/personal
-    - Highlights
-        - ESET women in cybersecurity 
-        - coop article
-        - WiCS talk slides
+potential future sections:
+- blog
+- photography / adventures
